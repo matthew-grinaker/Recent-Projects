@@ -52,14 +52,14 @@
   ],
   "now": [
     {
-      "slug": "stockchain",
-      "headline": "Growing StockChain, live with its first customer in 7 months",
-      "detail": "StockChain is a multi-interface trading platform built for traders, logistics, investors, suppliers, merchants and customers. It covers the whole deal and trading flow, from RFQ to payment, and connects every touchpoint into one visible story. Built-in intelligence streamlines operations, workflows and deal pipelines, giving insight to every seat at the trading table."
-    },
-    {
       "slug": "wizzbee",
       "headline": "Growing Wizzbee, AI practice and marking for primary schools",
       "detail": "Pupils practise what the class was actually taught, and Claude marks written answers against the teacher's memo. Names are removed before every model call, marks show as 'AI marked, being checked' until calibrated against teacher marks on real papers, and spend is capped per month. A parent pilot ran in November 2026, and multi-school tenancy is in place."
+    },
+    {
+      "slug": "stockchain",
+      "headline": "Growing StockChain, live with its first customer in 7 months",
+      "detail": "StockChain is a multi-interface trading platform built for traders, logistics, investors, suppliers, merchants and customers. It covers the whole deal and trading flow, from RFQ to payment, and connects every touchpoint into one visible story. Built-in intelligence streamlines operations, workflows and deal pipelines, giving insight to every seat at the trading table."
     },
     {
       "slug": "shared-second-brain",
