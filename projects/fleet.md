@@ -10,8 +10,10 @@ Running many AI agent sessions in parallel means losing track of what each one i
 
 ## What I did
 
-- Built a live view of every session's task list, including nested sub-agents.
-- Made it possible to message any session directly, and to answer agents from Slack when away.
+- Built a live view of every session's task list, including nested sub-agents. It now also shows the agents working inside cloud sessions and project threads, on a live map of who is working on what.
+- Made it possible to message any session directly, and to answer agents from Slack or from my phone, anywhere, over a private network with nothing opened to the internet.
+- Added a home screen for the day: what needs me first, today's tasks, open pull requests, a weekly scorecard of how long agents waited on me, and a close-the-day routine.
+- Added a server view for StockChain's staging and production: health, backups and what is waiting to be released. Production is read-only.
 - Required approval for every write, and built self-update with rollback.
 
 ## Outcome
