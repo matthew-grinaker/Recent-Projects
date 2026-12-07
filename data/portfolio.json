@@ -1,14 +1,15 @@
 {
-  "updated": "2026-10-27",
+  "updated": "2026-12-07",
   "profile": {
     "name": "Matthew Grinaker",
-    "title": "AI Product Engineering Lead · CTO · Agentic Systems",
+    "title": "Forward Deployed Architect · Principal Engineer · Production AI Systems",
     "company": "Grinaker Technologies",
-    "location": "KwaZulu-Natal, South Africa · EU citizen",
-    "summary": "Software engineering leader with 10+ years designing, building and running production software across enterprise SaaS, automation, trade finance and mission-critical industrial systems. Since 2025 I've been building AI agent systems that are useful, reliable and accountable in real business operations.",
+    "location": "KwaZulu-Natal, South Africa · EU citizen · Remote, UK hours",
+    "summary": "Principal engineer and technical design authority with 10+ years designing, building and running production software across enterprise SaaS, trade finance, EdTech and mission-critical industrial systems, in C#/.NET, TypeScript and Azure. I work forward-deployed: I sit with business users, map how the work actually runs, then turn ambiguous needs into architecture options, ADRs and a delivery plan that I help build. Since 2025 I've put production AI into business workflows — document extraction with source and confidence, AI marking with a human in the loop, governed agents over live ERP data, and evaluation-driven release pipelines.",
     "email": "matt@grinaker.tech",
     "linkedin": "https://www.linkedin.com/in/mk-grinaker",
-    "cv": "cv/Matthew-Grinaker-CV.pdf"
+    "cv": "cv/Matthew-Grinaker-CV.pdf",
+    "website": "https://matthew-grinaker.github.io/Recent-Projects/"
   },
   "brand": {
     "tagline": "Taking your ideas further.",
@@ -56,6 +57,11 @@
       "detail": "StockChain is a multi-interface trading platform built for traders, logistics, investors, suppliers, merchants and customers. It covers the whole deal and trading flow, from RFQ to payment, and connects every touchpoint into one visible story. Built-in intelligence streamlines operations, workflows and deal pipelines, giving insight to every seat at the trading table."
     },
     {
+      "slug": "wizzbee",
+      "headline": "Growing Wizzbee, AI practice and marking for primary schools",
+      "detail": "Pupils practise what the class was actually taught, and Claude marks written answers against the teacher's memo. Names are removed before every model call, marks show as 'AI marked, being checked' until calibrated against teacher marks on real papers, and spend is capped per month. A parent pilot ran in November 2026, and multi-school tenancy is in place."
+    },
+    {
       "slug": "shared-second-brain",
       "headline": "Rolling out a shared second brain for the team's AI agents",
       "detail": "One place for decisions, rules, handovers and work claims, so every agent session starts from the same picture."
@@ -96,6 +102,24 @@
         "Redis",
         "React",
         "Docker"
+      ]
+    },
+    {
+      "slug": "wizzbee",
+      "title": "Wizzbee",
+      "tagline": "AI practice and marking for primary schools, calibrated against the teacher's marks.",
+      "sector": "Education",
+      "category": "AI & Agents",
+      "year": "2026",
+      "status": "Pilot",
+      "highlight": "Parent pilot live; AI marks calibrated against teachers",
+      "stack": [
+        "Next.js",
+        "TypeScript",
+        "Cloudflare Workers",
+        "D1",
+        "Anthropic API",
+        "Playwright"
       ]
     },
     {
@@ -277,11 +301,11 @@
   "experience": [
     {
       "period": "2021 – Present",
-      "role": "Technical Consultant",
+      "role": "Technical Consultant & Design Authority",
       "org": "Grinaker Technologies",
       "points": [
-        "Set technical direction and roadmaps for client and in-house products across trade finance, ERP, logistics, property and industrial automation.",
-        "Shipped StockChain to its first live customer in 7 months.",
+        "Technical design authority for client and in-house products across trade finance, ERP, logistics and education; architecture recorded as 164+ ADRs on StockChain.",
+        "Shipped StockChain to its first live customer in 7 months, and took Wizzbee from spec to a live parent pilot.",
         "Run engineering through AI agents with evals, an independent grader on every ticket and human approval on every merge."
       ]
     },
@@ -336,10 +360,12 @@
     {
       "group": "Architecture",
       "items": [
+        "Technical design authority",
+        "Technical discovery",
+        "ADRs & specs",
         "Multi-tenant SaaS",
         "Event-driven design",
-        "API-first",
-        "Microservices"
+        "API-first"
       ]
     },
     {
@@ -370,7 +396,8 @@
         "GitHub Actions",
         "PostgreSQL",
         "SQL Server",
-        "Redis"
+        "Redis",
+        "Cloudflare Workers/D1"
       ]
     },
     {

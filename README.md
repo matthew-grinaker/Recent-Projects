@@ -1,16 +1,17 @@
 # Matthew Grinaker · Recent Projects
 
-**AI Product Engineering Lead · CTO · Agentic Systems** at Grinaker Technologies, KwaZulu-Natal, South Africa.
+**Forward Deployed Architect · Principal Engineer · Production AI Systems** at Grinaker Technologies, KwaZulu-Natal, South Africa · EU citizen · Remote, UK hours.
 
-I'm a software engineering leader with 10+ years of experience designing, building and running production software across enterprise SaaS, automation, trade finance and mission-critical industrial systems. Since 2025 I've been building AI agent systems that are useful, reliable and accountable in real business operations.
+Principal engineer and technical design authority with 10+ years of experience designing, building and running production software across enterprise SaaS, trade finance, EdTech and mission-critical industrial systems, in C#/.NET, TypeScript and Azure. I work forward-deployed: I sit with business users, map how the work actually runs, then turn ambiguous needs into architecture options, ADRs and a delivery plan that I help build. Since 2025 I've put production AI into business workflows — document extraction with source and confidence, AI marking with a human in the loop, governed agents over live ERP data, and evaluation-driven release pipelines.
 
 ### 👉 [Open the interactive portfolio](https://matthew-grinaker.github.io/Recent-Projects/) · [AI work](https://matthew-grinaker.github.io/Recent-Projects/ai-work.html) · [Fleet](https://matthew-grinaker.github.io/Recent-Projects/fleet.html) · [Download my CV](cv/Matthew-Grinaker-CV.pdf) · [matt@grinaker.tech](mailto:matt@grinaker.tech) · [LinkedIn](https://www.linkedin.com/in/mk-grinaker)
 
 ## Currently working on
 
-_Updated 27 October 2026_
+_Updated 7 December 2026_
 
 - **[StockChain](projects/stockchain.md):** a multi-interface trading platform, live with its first customer in 7 months. It covers the whole deal and trading flow, from RFQ to payment, and gives every seat at the trading table, from suppliers and logistics to investors and customers, one visible story.
+- **[Wizzbee](projects/wizzbee.md):** AI practice and marking for primary schools — Claude marks written answers against the teacher's memo, calibrated against teacher marks before they count. Parent pilot ran in November 2026.
 - **[Shared Second Brain](projects/shared-second-brain.md):** rolling out shared context and rules for a team's AI agents.
 - **[GetFit](projects/getfit.md):** an AI health and fitness coach whose daily plan adapts to how ready the body is.
 - **Work-life balance:** letting well-governed AI agents carry more of the routine work, to make room for family, health and rest. Many sources come into one place, a shared calendar keeps work and family on one plan, and agents (Fleet included) can be used from the Claude app on my phone.
@@ -21,6 +22,7 @@ _Updated 27 October 2026_
 | Project | Sector | Outcome | Year | Status |
 |---|---|---|---|---|
 | [StockChain](projects/stockchain.md) | Trade & logistics | Live with first customer in 7 months | 2026 | Live |
+| [Wizzbee](projects/wizzbee.md) | Education | Parent pilot live; AI marks calibrated against teachers | 2026 | Pilot |
 | [Shared Second Brain](projects/shared-second-brain.md) | AI engineering | In daily use since Oct 2026 | 2026 | Live |
 | [GTech OS](projects/gtech-os.md) | AI engineering | 3 agents planned, built and reviewed a task on first run | 2026 | In progress |
 | [GetFit](projects/getfit.md) | Fitness | AI coaches that fit training, food and recovery around your everyday life | 2026 | In progress |
