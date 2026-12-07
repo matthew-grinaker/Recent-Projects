@@ -165,7 +165,8 @@
   .now-card.static { cursor: default; }
   .now-card.static:hover { border-color: var(--border); transform: none; }
   .now-card .art { aspect-ratio: 16 / 7; background: var(--glow); display: flex; align-items: flex-end; padding: 20px; }
-  .now-card.featured .art { aspect-ratio: 16 / 6; position: relative; overflow: hidden; isolation: isolate; background: linear-gradient(180deg, rgba(5,5,5,0) 40%, rgba(5,5,5,.6) 100%); }
+  .now-card.featured .art { aspect-ratio: 16 / 4; flex: 1 1 auto; min-height: 150px; max-height: 320px; position: relative; overflow: hidden; isolation: isolate; background: linear-gradient(180deg, rgba(5,5,5,0) 40%, rgba(5,5,5,.6) 100%); }
+  .now-card.featured .body { flex-grow: 1; }
   /* Same softened texture as the hero, so the featured card matches the Now panel */
   .now-card.featured .art::before {
     content: ""; position: absolute; inset: 0; z-index: -1;
@@ -182,6 +183,8 @@
   .now-side .now-card .body { padding: 22px 24px; gap: 8px; }
   .now-side .now-card h3 { font-size: 18px; }
   .meta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; font-size: 13px; color: var(--faint); }
+  .meta-row .meta-sep::before { content: "·"; }
+  .now-card .card-highlight { margin: -2px 0 0; font-size: 14px; font-weight: 500; color: var(--text); line-height: 1.45; }
   .more { margin-top: auto; padding-top: 4px; font-size: 14px; color: var(--accent); font-weight: 500; }
 
   /* Snapshot dashboard */
@@ -546,12 +549,28 @@
     const x = bySlug[n.slug] || {};
     const status = x.status || n.status;
     const sector = x.sector || n.sector;
-    const meta = `<div class="meta-row">${status ? `<span class="status ${statusClass(status)}">${esc(status)}</span>` : ""}${sector ? `<span>${esc(sector)}</span>` : ""}</div>`;
+    const category = x.category;
+    const year = x.year;
+    const highlight = x.highlight || n.highlight;
+    // Meta reads 'Pilot · Education · AI & Agents · 2026' when every field exists;
+    // separators only render between present values so sparse entries stay clean.
+    const metaBits = [
+      status ? `<span class="status ${statusClass(status)}">${esc(status)}</span>` : "",
+      sector ? `<span>${esc(sector)}</span>` : "",
+      // Category and year are featured-card-only: side cards keep the shorter meta row
+      featured && category ? `<span>${esc(category)}</span>` : "",
+      featured && year ? `<span>${esc(year)}</span>` : "",
+    ].filter(Boolean);
+    // Featured meta reads 'Pilot · Education · AI & Agents · 2026'; side cards keep
+    // the original separator-free rendering, so dots are featured-only.
+    const sep = featured ? '<span class="meta-sep" aria-hidden="true"></span>' : "";
+    const meta = `<div class="meta-row">${metaBits.join(sep)}</div>`;
     const tag = n.slug ? "button" : "article";
     return `<${tag} class="${featured ? "now-card featured" : "now-card"}${n.slug ? "" : " static"}"${n.slug ? ` data-slug="${esc(n.slug)}"` : ""}>
       <div class="art">${featured ? `<span class="tag-chip">${esc(x.title || "Current work")}</span>` : ""}</div>
       <div class="body">
         ${meta}
+        ${featured && highlight ? `<p class="card-highlight">${esc(highlight)}</p>` : ""}
         <h3>${esc(n.headline)}</h3>
         <p>${esc(n.detail)}</p>
         ${featured && x.stack ? `<div class="tags">${x.stack.map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>` : ""}
