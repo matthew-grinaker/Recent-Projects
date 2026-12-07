@@ -19,20 +19,20 @@ The repo is **public**, and so is every branch pushed to it. Most of the sources
 - `cv/Matthew-Grinaker-CV.pdf`: the published CV.
 - **Private run state** (never commit it): `/mnt/project-files/portfolio-refresh/state.json`, with skill snapshots in `/mnt/project-files/portfolio-refresh/snapshots/skills/`. It holds:
   - `lastRun`: when the previous run started its checks. "Since the last run" means since this time.
-  - `exclude`: projects Matt never wants in the portfolio. Match them case-insensitively against a repo's name, its description and its README title, because a repo can carry an old name.
+  - `exclude`: projects this refresh never proposes or edits, because Matt handles them himself (Wizzbee is on the site, but only Matt changes it). Match them case-insensitively against a repo's name, its description and its README title, because a repo can carry an old name.
   - `repos`: every repo seen so far, keyed `owner/name`, each with one of `slug` (already in the portfolio, as a project slug or `ai-work`), `ignore` (with a reason), `pending` (proposed to Matt, waiting for his answer, with `summary` and `recommend`) or `declined`.
   - `watch`: the Fleet repo, and the repos behind harness steps on the AI work page, with commit patterns to ignore.
   - `skills` and `plugins`: what was installed at the last run (`updatedAt`, `own`, and for skills `sha256` and `harness`).
 
 ## Steps
 
-1. **Load the state.** Read `state.json`. If it is missing, rebuild it with `lastRun` set to `updated` in `data/portfolio.json`, map each repo that is clearly an existing project to its slug, and say in the run message that the state was rebuilt.
+1. **Load the state.** Fetch `main` and merge it into the branch before anything else: Matt and other tools also edit this repo, sometimes on the same day. Read `state.json`. If it is missing, rebuild it with `lastRun` set to `updated` in `data/portfolio.json`, map each repo that is clearly an existing project to its slug, and say in the run message that the state was rebuilt.
 
 2. **Manual changes.** Collect the `## Pending` lines in `UPDATES.md`, any PDF in `cv/inbox/`, and any updates Matt gave in the thread or the run prompt that aren't in the portfolio yet.
 
 3. **New repos and projects.**
    - List every repo Matt can reach with the `list_repos` tool (limit 200). It covers his own account, his organisations and client repos. In this environment `gh api users/...` is refused, and `gh api "search/repositories?q=user:matthew-grinaker"` only covers his own account.
-   - Skip repos already in `repos`. For each new one, attach it with `add_repo` (read access), then read `gh api repos/{owner}/{repo}` and its README (`gh api repos/{owner}/{repo}/readme -H "Accept: application/vnd.github.raw"`).
+   - Skip repos already in `repos`. A repo seen before can be missing from the list; that doesn't mean it was deleted, so keep its entry. For each new one, attach it with `add_repo` (read access), then read `gh api repos/{owner}/{repo}` and its README (`gh api repos/{owner}/{repo}/readme -H "Accept: application/vnd.github.raw"`).
    - Record it as `ignore` when it matches `exclude`, is a fork, is empty, is a starter template with no README of its own, has nothing to describe, or is older than 2025. Record it as `slug` when it is part of a project already in the portfolio (a frontend or backend split, a backup or test copy, a client's main repo).
    - Everything else is a **candidate**. Write a one-line plain summary from its README, plus a recommendation (add as a project, fold into an existing write-up, or skip), and record it as `pending`.
    - **Never publish a candidate until Matt says yes.** Ask him in the thread: one message that lists every pending candidate with its summary and recommendation, so he can answer line by line. Ask once per run, and list unanswered ones again in the next run.
@@ -46,7 +46,7 @@ The repo is **public**, and so is every branch pushed to it. Most of the sources
    - Save the new snapshots.
 
 5. **Fleet since the last run.** Read merged PRs and `feat:` commits in the `watch.fleet` repo since `lastRun`, and the README sections they touch.
-   - A feature merged to main counts as built, so its badge is `badge live`. Roadmap items stay `badge next`. When a `next` item on `fleet.html` is now built, change it to `live` and use the README's wording. A new capability a reader would notice goes in the matching `fleet.html` list and in `projects/fleet.md`, and in the AI work page's Fleet step if it is major.
+   - A feature counts as built (`badge live`) once it is merged to main and in use. If it ships switched off, or its PR says it still needs set-up or a first run with Matt, don't publish it yet: note it under `watch.fleet.held` and mention it in the run message, then check it again next run. Roadmap items stay `badge next`; don't flip one to `live` for a partial step towards it. When a `next` item on `fleet.html` is now built, change it to `live` and use the README's wording. A new capability a reader would notice goes in the matching `fleet.html` list and in `projects/fleet.md`, and in the AI work page's Fleet step if it is major.
    - Skip fixes, tests and accessibility polish unless they change what a reader would understand Fleet to do.
    - The product is "Fleet", never "Claude Fleet". "Claude" refers only to Anthropic's Claude.
    - Describe servers and environments generically ("staging and production, production read-only"), never by host name.
