@@ -1,6 +1,6 @@
 # Matthew Grinaker · Recent Projects
 
-**Forward Deployed Architect · Principal Engineer · Production AI Systems** at Grinaker Technologies, KwaZulu-Natal, South Africa · EU citizen · Remote, UK hours.
+**Founder – CTO · AI Product Engineering · Agentic Systems** at Grinaker Technologies, KwaZulu-Natal, South Africa · EU citizen · Remote, UK hours.
 
 Principal engineer and technical design authority with 10+ years of experience designing, building and running production software across enterprise SaaS, trade finance, EdTech and mission-critical industrial systems, in C#/.NET, TypeScript and Azure. I work forward-deployed: I sit with business users, map how the work actually runs, then turn ambiguous needs into architecture options, ADRs and a delivery plan that I help build. Since 2025 I've put production AI into business workflows — document extraction with source and confidence, AI marking with a human in the loop, governed agents over live ERP data, and evaluation-driven release pipelines.
 
@@ -8,7 +8,7 @@ Principal engineer and technical design authority with 10+ years of experience d
 
 ## Currently working on
 
-_Updated 7 December 2026_
+_Updated 21 December 2026_
 
 - **[StockChain](projects/stockchain.md):** a multi-interface trading platform, live with its first customer in 7 months. It covers the whole deal and trading flow, from RFQ to payment, and gives every seat at the trading table, from suppliers and logistics to investors and customers, one visible story.
 - **[Wizzbee](projects/wizzbee.md):** AI practice and marking for primary schools — Claude marks written answers against the teacher's memo, calibrated against teacher marks before they count. Parent pilot ran in November 2026.
